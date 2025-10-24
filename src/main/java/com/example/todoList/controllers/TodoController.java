@@ -2,15 +2,12 @@ package com.example.todoList.controllers;
 
 
 import com.example.todoList.entities.Todo;
+import com.example.todoList.exceptions.TodoIDNotFoundException;
 import com.example.todoList.models.request.NewTodoRequest;
 import com.example.todoList.service.TodoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -36,8 +33,18 @@ public class TodoController {
 
     @PostMapping("new")
     public ResponseEntity<Void> newTodo(@Validated @RequestBody NewTodoRequest newTodoRequest) {
-        todoService.addTodo(newTodoRequest);
-        return ResponseEntity.ok().build();
+
+            todoService.addTodo(newTodoRequest);
+            return ResponseEntity.ok().build();
     }
+
+    @PatchMapping("/{todoID}/setComplete")
+    public ResponseEntity<Void> patchComplete(@PathVariable("todoID") Long id){
+
+            todoService.updateTodoCompleted(id);
+            return ResponseEntity.accepted().build();
+    }
+
+
 
 }
