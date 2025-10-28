@@ -33,14 +33,14 @@ public class TodoController {
 
     @PostMapping("new")
     public ResponseEntity<Void> newTodo(@Validated @RequestBody NewTodoRequest newTodoRequest) {
-
             todoService.addTodo(newTodoRequest);
             return ResponseEntity.ok().build();
     }
 
-    @PatchMapping("/{todoID}/setComplete")
+    @PatchMapping("{todoID}/setComplete")
     public ResponseEntity<Void> patchComplete(@PathVariable("todoID") Long id){
 
+            System.out.println(id);//TODO REMOVE THIS
             todoService.updateTodoCompleted(id);
             return ResponseEntity.accepted().build();
     }

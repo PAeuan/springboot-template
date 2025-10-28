@@ -1,10 +1,14 @@
 package com.example.todoList.service;
 
 import com.example.todoList.entities.Todo;
+import com.example.todoList.exceptions.TodoDueDateNotIncludedException;
+import com.example.todoList.exceptions.TodoExceptionHandler;
 import com.example.todoList.exceptions.TodoIDNotFoundException;
+import com.example.todoList.exceptions.TodoNameNotIncludedException;
 import com.example.todoList.models.request.NewTodoRequest;
 import com.example.todoList.repositories.TodoRepository;
 import org.springframework.stereotype.Service;
+
 
 import java.util.List;
 import java.util.Optional;
@@ -23,24 +27,35 @@ public class TodoService {
     }
 
     public void addTodo(NewTodoRequest newTodoRequest) {//passes in obj creation request
-        Todo todo = new Todo(newTodoRequest.getName(),false,newTodoRequest.getDueDate());//creates
-        todoRepository.save(todo);
+
+        if(newTodoRequest.getName().isEmpty()){
+            throw new TodoNameNotIncludedException("name cannot be null");
+        }
+
+        if(newTodoRequest.getDueDate() == null){
+            throw new TodoDueDateNotIncludedException("due date cannot be null");
+        }
+            Todo todo = new Todo(newTodoRequest.getName(),false,newTodoRequest.getDueDate());//creates
+            todoRepository.save(todo);
 
     }
 
     public void updateTodoCompleted(Long id){
 
-        Optional<Todo> find = todoRepository.findById(id);
+        try
+        {
+            Optional<Todo> find = todoRepository.findById(id);
 
-        if(find.isPresent()){
-            Todo obj = find.get();
+           Todo obj = find.get();
 
             obj.setCompleted(true);
 
             todoRepository.save(obj);
         }
-        else{
-            throw new TodoIDNotFoundException("id given is not considered valid");
+        catch(Exception e)
+        {
+            throw new TodoIDNotFoundException("error",e);
         }
+
     }
 }

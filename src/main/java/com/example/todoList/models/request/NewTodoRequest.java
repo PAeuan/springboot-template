@@ -11,6 +11,7 @@ public class NewTodoRequest {
         this.name = name;
         this.completed = completed;
         this.dueDate = dueDate;
+
     }
 
     public void setName(String name) {
